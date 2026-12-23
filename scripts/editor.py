@@ -361,6 +361,7 @@ EDITOR_HTML = r"""<!doctype html>
       --danger: #dc2626;
       --ok: #16a34a;
       --warn: #d97706;
+      --editor-font-size: 16px;
     }
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", sans-serif; color: var(--text); background: var(--bg); }
@@ -381,6 +382,10 @@ EDITOR_HTML = r"""<!doctype html>
     .tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
 
     .toolbar { display: flex; align-items: center; gap: 8px; }
+    .font-ctl { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; background: var(--surface); }
+    .font-ctl button { border: 0; background: transparent; padding: 5px 8px; font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer; }
+    .font-ctl button:hover { background: var(--surface-2); color: var(--accent); }
+    .font-ctl span { font-size: 12px; color: var(--muted); padding: 0 6px; min-width: 38px; text-align: center; cursor: pointer; user-select: none; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
     .toggle-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--muted); cursor: pointer; user-select: none; margin-right: 4px; }
     .status { font-size: 12px; color: var(--muted); margin-right: 6px; display: flex; align-items: center; gap: 6px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
@@ -421,8 +426,8 @@ EDITOR_HTML = r"""<!doctype html>
     }
     .panel-head-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
     .panel-title-input {
-      font-size: 14px; font-weight: 700; border: 1px solid transparent; background: transparent;
-      color: var(--text); padding: 3px 6px; border-radius: 5px; width: 220px;
+      font-size: calc(var(--editor-font-size) + 1px); font-weight: 700; border: 1px solid transparent; background: transparent;
+      color: var(--text); padding: 3px 6px; border-radius: 5px; width: 240px;
     }
     .panel-title-input:hover, .panel-title-input:focus { border-color: var(--border); background: var(--surface); outline: none; }
     .badge { font-size: 11px; padding: 2px 7px; border-radius: 99px; background: #e2e8f0; color: #475569; font-weight: 500; }
@@ -430,21 +435,21 @@ EDITOR_HTML = r"""<!doctype html>
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: calc(var(--editor-font-size) - 2px); font-weight: 600; color: var(--muted); }
     input[type="text"], input[type="email"], input[type="url"], select, textarea {
-      width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px;
-      font: inherit; font-size: 13px; color: var(--text); background: var(--surface);
+      width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px;
+      font: inherit; font-size: var(--editor-font-size); color: var(--text); background: var(--surface);
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(0,79,144,0.12); }
-    textarea { resize: vertical; min-height: 64px; line-height: 1.5; }
+    textarea { resize: vertical; min-height: 68px; line-height: 1.6; }
 
     .entry-card {
       border: 1px solid var(--border); border-radius: 8px; padding: 12px;
       background: var(--surface-2); display: flex; flex-direction: column; gap: 10px;
     }
     .entry-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .entry-label { font-size: 12px; font-weight: 700; color: var(--accent); }
+    .entry-label { font-size: calc(var(--editor-font-size) - 1px); font-weight: 700; color: var(--accent); }
 
     .bullet-row, .inline-row { display: flex; align-items: flex-start; gap: 6px; }
     .bullet-row textarea { min-height: 44px; flex: 1; }
@@ -477,6 +482,11 @@ EDITOR_HTML = r"""<!doctype html>
     </div>
     <div class="toolbar">
       <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Ready</span></div>
+      <div class="font-ctl" title="Adjust editor font size (click number to reset to 16px)">
+        <button type="button" id="fontDecBtn" aria-label="Decrease font size">A−</button>
+        <span id="fontSizeVal">16px</span>
+        <button type="button" id="fontIncBtn" aria-label="Increase font size">A+</button>
+      </div>
       <label class="toggle-label" title="Automatically re-render preview shortly after you pause typing">
         <input type="checkbox" id="autoPreviewToggle" checked /> Live preview
       </label>
@@ -951,6 +961,25 @@ async function buildFullSite() {
     buildAllBtn.disabled = false;
   }
 }
+
+const fontDecBtn = document.getElementById("fontDecBtn");
+const fontIncBtn = document.getElementById("fontIncBtn");
+const fontSizeVal = document.getElementById("fontSizeVal");
+const DEFAULT_FONT_SIZE = 16;
+let editorFontSize = Math.min(24, Math.max(12, Number(localStorage.getItem("resumeStudioFontSize")) || DEFAULT_FONT_SIZE));
+
+function applyEditorFontSize(size) {
+  editorFontSize = Math.min(24, Math.max(12, size));
+  document.documentElement.style.setProperty("--editor-font-size", editorFontSize + "px");
+  fontSizeVal.textContent = editorFontSize + "px";
+  localStorage.setItem("resumeStudioFontSize", String(editorFontSize));
+  requestAnimationFrame(() => editorPane.querySelectorAll("textarea").forEach(autoGrow));
+}
+
+fontDecBtn.addEventListener("click", () => applyEditorFontSize(editorFontSize - 1));
+fontIncBtn.addEventListener("click", () => applyEditorFontSize(editorFontSize + 1));
+fontSizeVal.addEventListener("click", () => applyEditorFontSize(DEFAULT_FONT_SIZE));
+applyEditorFontSize(editorFontSize);
 
 document.querySelectorAll(".tab").forEach(btn => {
   btn.addEventListener("click", () => loadLang(btn.dataset.lang));
