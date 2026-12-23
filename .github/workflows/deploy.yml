@@ -17,12 +17,16 @@ concurrency:
 
 jobs:
   build:
-    # macOS runner provides PingFang SC natively for consistent CJK typography
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install CJK font and PDF audit tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk poppler-utils
 
       - name: Install uv
         uses: astral-sh/setup-uv@v5
@@ -32,39 +36,36 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
-      - name: Build Chinese & English resumes and site
-        run: make build
+      - name: Build and verify resumes & AI-ready site
+        run: make build && make check
 
-      - name: Upload built site artifact
+      - name: Upload built PDFs for PR/run inspection
         uses: actions/upload-artifact@v4
         with:
-          name: site-dist
-          path: dist/
+          name: resumes-pdf
+          path: |
+            dist/resume.pdf
+            dist/resume-en.pdf
+
+      - name: Setup Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
     if: github.event_name != 'pull_request'
     needs: build
-    # Run Pages packaging/deployment on Ubuntu so upload-pages-artifact uses GNU tar
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Download built site artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: site-dist
-          path: dist
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

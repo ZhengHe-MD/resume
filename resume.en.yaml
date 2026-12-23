@@ -94,6 +94,7 @@ design:
     show_footer: false
     show_top_note: false
   typography:
+    alignment: left
     font_family:
       body: Source Sans 3
       name: Source Sans 3
@@ -114,8 +115,10 @@ design:
     space_below_connections: 0.4cm
     connections:
       phone_number_format: international
-      show_icons: true
-      space_between_connections: 0.28cm
+      show_icons: false
+      display_urls_instead_of_usernames: true
+      separator: "|"
+      space_between_connections: 0.2cm
   colors:
     name: rgb(15, 23, 42)
     headline: rgb(71, 85, 105)
@@ -128,6 +131,9 @@ design:
     space_between_regular_entries: 0.28cm
     space_between_text_based_entries: 0.12cm
     show_time_spans_in: []
+  entries:
+    short_second_row: false
+    side_space: 0cm
   templates:
     education_entry:
       main_column: "**INSTITUTION** — DEGREE_WITH_AREA\nSUMMARY\nHIGHLIGHTS"

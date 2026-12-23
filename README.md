@@ -6,21 +6,25 @@ Built with [RenderCV](https://rendercv.com/) (v2.8, Typst-powered), managed with
 
 ## Structure
 
-- [resume.zh.yaml](./resume.zh.yaml) — Chinese resume source → builds `dist/resume.pdf` and `dist/resume.html`
-- [resume.en.yaml](./resume.en.yaml) — English resume source → builds `dist/resume-en.pdf` and `dist/resume-en.html`
-- [index.html](./index.html) — Landing page copied into `dist/index.html`
-- [.github/workflows/deploy.yml](./.github/workflows/deploy.yml) — Builds on push/PR and deploys `dist/` to GitHub Pages
+- [resume.zh.yaml](./resume.zh.yaml) — Chinese resume source → `dist/resume.pdf`, `dist/resume.html`, `dist/resume.md`
+- [resume.en.yaml](./resume.en.yaml) — English resume source → `dist/resume-en.pdf`, `dist/resume-en.html`, `dist/resume-en.md`
+- [index.html](./index.html) — Landing page template (enriched with Schema.org `ProfilePage` + `Person` JSON-LD on build)
+- [scripts/build_site.py](./scripts/build_site.py) — Auto-generates `dist/resume.json` (JSON Resume v1.0.0), `dist/llms.txt`, `dist/llms-full.txt`, `dist/sitemap.xml`, cleaned Markdown twins, and runs `--check` audits
+- [.github/workflows/deploy.yml](./.github/workflows/deploy.yml) — Builds, verifies, and deploys `dist/` to GitHub Pages on `ubuntu-latest`
 
 Generated files in `dist/` and `build/` are gitignored—only source YAML and config are tracked in git.
 
 ## Quick Start
 
 ```bash
-# Install dependencies (Python >= 3.12 via uv)
+# Install CJK font on macOS (matches Ubuntu CI's fonts-noto-cjk)
+brew install --cask font-noto-sans-cjk-sc
+
+# Install Python dependencies via uv
 make sync
 
-# Build both Chinese and English PDF + HTML into dist/
-make build
+# Build PDFs, HTML, Markdown, JSON Resume, llms.txt & verify outputs
+make build && make check
 
 # Live-rebuild on save while editing
 make watch-zh
@@ -29,10 +33,6 @@ make watch-en
 # Open generated PDFs in Preview (macOS)
 make open
 ```
-
-## GitHub Pages Setup
-
-In your repository on GitHub, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Every push to `master` will automatically render fresh PDFs & HTML and deploy them to <https://zhenghe-md.github.io/resume/>.
 
 ## Switching Themes
 

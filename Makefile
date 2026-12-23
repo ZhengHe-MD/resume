@@ -1,4 +1,4 @@
-.PHONY: build zh en site watch-zh watch-en open clean sync
+.PHONY: build zh en site check watch-zh watch-en open clean sync
 
 sync:
 	uv sync
@@ -12,8 +12,10 @@ en:
 	uv run rendercv render resume.en.yaml
 
 site:
-	mkdir -p dist
-	cp index.html dist/index.html
+	uv run python scripts/build_site.py
+
+check:
+	uv run python scripts/build_site.py --check
 
 watch-zh:
 	uv run rendercv render resume.zh.yaml --watch
