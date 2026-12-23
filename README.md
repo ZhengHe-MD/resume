@@ -10,6 +10,7 @@ Built with [RenderCV](https://rendercv.com/) (v2.8, Typst-powered), managed with
 - [resume.en.yaml](./resume.en.yaml) — English resume source → `dist/resume-en.pdf`, `dist/resume-en.html`, `dist/resume-en.md`
 - [index.html](./index.html) — Landing page template (enriched with Schema.org `ProfilePage` + `Person` JSON-LD on build)
 - [scripts/build_site.py](./scripts/build_site.py) — Auto-generates `dist/resume.json` (JSON Resume v1.0.0), `dist/llms.txt`, `dist/llms-full.txt`, `dist/sitemap.xml`, cleaned Markdown twins, and runs `--check` audits
+- [scripts/editor.py](./scripts/editor.py) — Local WYSIWYG form editor (`make edit`) with live Typst preview
 - [.github/workflows/deploy.yml](./.github/workflows/deploy.yml) — Builds, verifies, and deploys `dist/` to GitHub Pages on `ubuntu-latest`
 
 Generated files in `dist/` and `build/` are gitignored—only source YAML and config are tracked in git.
@@ -22,6 +23,9 @@ brew install --cask font-noto-sans-cjk-sc
 
 # Install Python dependencies via uv
 make sync
+
+# Open local WYSIWYG form editor with live side-by-side preview
+make edit
 
 # Build PDFs, HTML, Markdown, JSON Resume, llms.txt & verify outputs
 make build && make check

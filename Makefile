@@ -1,4 +1,4 @@
-.PHONY: build zh en site check watch-zh watch-en open clean sync
+.PHONY: build zh en site check edit watch-zh watch-en open clean sync
 
 sync:
 	uv sync
@@ -16,6 +16,9 @@ site:
 
 check:
 	uv run python scripts/build_site.py --check
+
+edit:
+	uv run python scripts/editor.py
 
 watch-zh:
 	uv run rendercv render resume.zh.yaml --watch
