@@ -1,2 +1,6 @@
-node_modules
+.venv/
+build/
+dist/
+__pycache__/
+.DS_Store
 *~

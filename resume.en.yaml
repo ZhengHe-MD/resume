@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+
+cv:
+  name: He Zheng
+  headline: Software Engineer
+  location: Beijing, Haidian District, China
+  email: ranchardzheng@gmail.com
+  phone: "+86 156 5070 9876"
+  website: https://zhenghe-md.github.io/blog/
+  social_networks:
+    - network: GitHub
+      username: ZhengHe-MD
+  sections:
+    Summary:
+      - He has earned a bachelor's degree in Economics and a master's degree in Technology of Computer Application in China. Although he works as a back-end engineer most of the time, he also has some base-level understanding and experience on front-end development, machine learning algorithms and big-data analytics. Eager to learn anything interesting, he is capable of conducting research in unfamiliar fields, producing technical reports or shares, and designing solutions to real problems. He leads a software engineering team under the middle platform department for 2 years at PalFish. The team focuses on improving server-side observability and making the development of OA systems easy.
+
+    Experience:
+      - company: "[PalFish, Inc](https://www.ipalfishclass.com/)"
+        position: Software Engineer
+        start_date: 2019-04
+        end_date: present
+        highlights:
+          - "**Distributed tracing**: integrate Jaeger, the distributed tracing system, with the pre-existing infrastructure to solve the observability problem. Main works include instrumenting on inter-process calls, writing scripts and documentations to help developers migrate legacy microservices seamlessly, and supporting tail-based sampling with OpenTelemetry-Collector."
+          - "**Source code search engine**: introduce Zoekt, a search engine for code, to answer the question, \"Who is calling my APIs\"."
+          - "**OA building blocks**: build and maintain services that provide shared utilities among OA systems developed by different teams, in order to speed up the development process. Typical ones are organization architecture, authorization, audit logs and business process management."
+
+      - company: "[iQIYI, Inc](https://www.iqiyi.com/common/aboutus.html)"
+        position: Software Engineer
+        start_date: 2017-07
+        end_date: 2019-04
+        highlights:
+          - "**Data labeling**: design and develop the multimedia data labeling systems, which becomes the main data source for several AI teams to conduct supervised machine learning."
+
+      - company: "[Madadata, Inc](https://github.com/Madadata)"
+        position: Front-end Engineer
+        start_date: 2016-03
+        end_date: 2017-04
+        highlights:
+          - "**Front-end development**: intern as a front-end engineer, participate in several front-end projects, get hands-on experiences on React and NodeJS."
+
+    Education:
+      - institution: Renmin University of China
+        area: Stochastic Optimization and Image Segmentation
+        degree: Master
+        start_date: 2014-09
+        end_date: 2017-07
+        highlights:
+          - "GPA: 3.7/4.0"
+
+      - institution: University of International Business and Economics
+        area: Economics
+        degree: Bachelor
+        start_date: 2010-09
+        end_date: 2014-07
+        highlights:
+          - "GPA: 3.7/4.0"
+
+    Publications:
+      - name: "[Testing an evolutionary portfolio algorithm on the CEC2016 real-parameter single objective optimization](https://ieeexplore.ieee.org/document/7748321)"
+        date: 2016-07
+        summary: 2016 IEEE Congress on Evolutionary Computation (CEC)
+
+      - name: "[Simplify the Basic Artificial Bee Colony Algorithm](https://ieeexplore.ieee.org/document/7379506)"
+        date: 2015-10
+        summary: IEEE International Conference on Systems Man and Cybernetics Conference Proceedings
+
+    Awards:
+      - name: National Scholarship
+        date: 2015-12
+        summary: Ministry of Education
+
+    Skills:
+      - label: Programming Languages
+        details: Go, JavaScript, Python, Java
+      - label: Web Development
+        details: HTTP/gRPC/Thrift, HTML/CSS/React
+      - label: Data Systems
+        details: MySQL, TiDB, Prometheus, boltdb, Redis, ElasticSearch, MongoDB, Kafka
+
+    Languages & Interests:
+      - label: Languages
+        details: Mandarin (Native), English (Conversational)
+      - label: Interests
+        details: Sports (badminton, soccer)
+
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 0.5in
+    bottom_margin: 0.5in
+    left_margin: 0.6in
+    right_margin: 0.6in
+    show_footer: false
+    show_top_note: false
+  typography:
+    font_family:
+      body: Source Sans 3
+      name: Source Sans 3
+      headline: Source Sans 3
+      connections: Source Sans 3
+      section_titles: Source Sans 3
+    font_size:
+      body: 9.5pt
+      name: 24pt
+      headline: 11pt
+      connections: 8.5pt
+      section_titles: 1.25em
+    line_spacing: 0.55em
+  header:
+    alignment: left
+    space_below_name: 0.2cm
+    space_below_headline: 0.25cm
+    space_below_connections: 0.4cm
+    connections:
+      phone_number_format: international
+      show_icons: true
+      space_between_connections: 0.28cm
+  colors:
+    name: rgb(15, 23, 42)
+    headline: rgb(71, 85, 105)
+    section_titles: rgb(0, 79, 144)
+    links: rgb(0, 79, 144)
+  links:
+    underline: false
+    show_external_link_icon: false
+  sections:
+    space_between_regular_entries: 0.28cm
+    space_between_text_based_entries: 0.12cm
+    show_time_spans_in: []
+  templates:
+    education_entry:
+      main_column: "**INSTITUTION** — DEGREE_WITH_AREA\nSUMMARY\nHIGHLIGHTS"
+      degree_column: null
+
+locale:
+  language: english
+
+settings:
+  render_command:
+    output_folder: build
+    pdf_path: dist/resume-en.pdf
+    html_path: dist/resume-en.html
+    typst_path: build/resume.en.typ
+    markdown_path: build/resume.en.md
+    png_path: build/resume.en.png
