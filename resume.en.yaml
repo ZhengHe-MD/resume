@@ -2,95 +2,66 @@
 
 cv:
   name: He Zheng
-  headline: Software Engineer
-  location: Beijing, Haidian District, China
+  location: Beijing, Xicheng District, China
   email: ranchardzheng@gmail.com
-  phone: "+86 156 5070 9876"
-  website: https://zhenghe-md.github.io/blog/
+  phone: +86 156 5070 9876
+  website: https://zhenghe-md.github.io
   social_networks:
     - network: GitHub
       username: ZhengHe-MD
   sections:
     Summary:
-      - He has earned a bachelor's degree in Economics and a master's degree in Technology of Computer Application in China. Although he works as a back-end engineer most of the time, he also has some base-level understanding and experience on front-end development, machine learning algorithms and big-data analytics. Eager to learn anything interesting, he is capable of conducting research in unfamiliar fields, producing technical reports or shares, and designing solutions to real problems. He leads a software engineering team under the middle platform department for 2 years at PalFish. The team focuses on improving server-side observability and making the development of OA systems easy.
-
+      - 9.5 years of software engineering experience—most of it largely obsolete in the face of AI, leaving behind only a craftsperson's taste and intolerance for messy hand-written code. Core engineer and tech lead at Li Auto (Cloud Platform Architect), PalFish (Staff Software Engineer), and iQIYI (Senior Software Engineer), owning cloud platform product development and architecture, engineering team management, and internal product operations and growth. Recently focused on AI adoption and organizational AI transformation; recognized as a division-level AI Pioneer. Dual background in computer science and economics; conversational English; longtime distance runner and badminton player.
     Experience:
-      - company: "[PalFish, Inc](https://www.ipalfishclass.com/)"
-        position: Software Engineer
-        start_date: 2019-04
-        end_date: present
+      - company: '[Li Auto](https://www.lixiang.com/)'
+        position: Cloud Platform Architect
+        start_date: 2022-10
+        end_date: 2026-12
         highlights:
-          - "**Distributed tracing**: integrate Jaeger, the distributed tracing system, with the pre-existing infrastructure to solve the observability problem. Main works include instrumenting on inter-process calls, writing scripts and documentations to help developers migrate legacy microservices seamlessly, and supporting tail-based sampling with OpenTelemetry-Collector."
-          - "**Source code search engine**: introduce Zoekt, a search engine for code, to answer the question, \"Who is calling my APIs\"."
-          - "**OA building blocks**: build and maintain services that provide shared utilities among OA systems developed by different teams, in order to speed up the development process. Typical ones are organization architecture, authorization, audit logs and business process management."
-
-      - company: "[iQIYI, Inc](https://www.iqiyi.com/common/aboutus.html)"
-        position: Software Engineer
+          - "**Last Mile of AI Coding (2026)**: Guided by IT4IT principles in the architecture group, designed and operated a framework packaging docs, Skills, and atomic operations (APIs) per product via a unified CLI for capability discovery, comprehension, and invocation. Integrating into any coding agent lets engineers complete development, integration, deployment, operations, and maintenance without logging into legacy, tech-debt-heavy cloud consoles—enabling project Agent Loops and a governance plane for platform providers. Hit 100+ steady DAU and >95% 7-day retention in 2 weeks of beta, becoming the division's de facto standard."
+          - '**Organizational AI Transformation (2025–2026)**: In 2025, organized cross-team Agent developer meetups across sub-departments to align specialist, infrastructure, and architecture teams and avoid duplicate work. In 2026, ran an AI learning-by-doing program for a 200+ person department (including product and operations), automating rules, reviews, recurring sharing, and management meetings in GitLab so participants engage self-service through local agents.'
+          - '**Cloud Platform AI Assistant (2024–2025)**: Tech lead with dotted-line management of 5 engineers. Piloted LLM ticket classification and summarization, then evolved a command-driven ticket bot into an AI assistant with a RAG pipeline, streaming chat protocols, and tool calling, letting on-call teams plug in specialist agents to boost efficiency. Directly supported a department initiative cutting total manual tickets by 40%.'
+          - '**SRE Agent (2025–2026)**: Tech lead with dotted-line management of 5 engineers exploring agentic operations. Started with alert triage and deployment health checks; shifted to agent harness optimization as long-horizon reasoning matured, then to observability data modeling and operational tooling. Expanded to 6 operations scenarios across web consoles and internal IM, used widely company-wide.'
+      - company: '[PalFish](https://www.ipalfishclass.com/)'
+        position: Staff Software Engineer
+        start_date: 2019-04
+        end_date: 2022-09
+        highlights:
+          - '**Distributed Tracing**: Built Jaeger tracing from scratch across RPC (Thrift/gRPC), databases, message queues, and caches; wrote context-injection scripts migrating 200+ microservices (now 700+). Added OpenTelemetry Collector tail-based sampling to capture anomalous traces and drop noise, speeding up debugging. See InfoQ: [Distributed Tracing at PalFish: Practice (Chinese)](https://www.infoq.cn/article/pkY4SZfhBviFXrcRIQCr).'
+          - '**Observability Platform**: Replicated Prometheus instances into a VictoriaMetrics cluster to aggregate time-series metrics; unified operational events (deployments, SQL migrations, alerts, permission changes); and combined them with traces and logs into a backend observability platform for end-to-end root-cause analysis.'
+          - '**Code Search Platform**: Evaluated and deployed Zoekt to answer "Who is calling my API or service?", letting engineers locate downstream callers for smoother upgrades and deprecations—a low-effort, high-ROI initiative during reorganizations. See InfoQ: [Code Search Engines: Fundamentals (Chinese)](https://www.infoq.cn/article/X7LOtayeOD4FuqBzWxgX).'
+          - '**Internal Platform Services**: Built and maintained shared services—org structure, authorization, audit logging, BPMN 2.0 workflow orchestration, and ticketing—powering internal tools for engineering, CRM, finance, and marketing to eliminate duplication and shorten delivery cycles.'
+          - '**Other**: Delivered 40+ team and company-wide tech talks and conducted 100+ interviews as lead interviewer. Maintained services for the payments, e-commerce, and AI voice teams during restructurings, gaining baseline domain familiarity.'
+      - company: '[iQIYI](https://www.iqiyi.com)'
+        position: Senior Software Engineer
         start_date: 2017-07
         end_date: 2019-04
         highlights:
-          - "**Data labeling**: design and develop the multimedia data labeling systems, which becomes the main data source for several AI teams to conduct supervised machine learning."
-
-      - company: "[Madadata, Inc](https://github.com/Madadata)"
-        position: Front-end Engineer
-        start_date: 2016-03
-        end_date: 2017-04
-        highlights:
-          - "**Front-end development**: intern as a front-end engineer, participate in several front-end projects, get hands-on experiences on React and NodeJS."
-
+          - Designed and built a multimedia data labeling system that evolved into a core annotation platform for company-wide AI teams.
+          - Explored Function-as-a-Service (FaaS) use cases and built an initial multi-tenant FaaS prototype (not adopted company-wide).
     Education:
       - institution: Renmin University of China
-        area: Stochastic Optimization and Image Segmentation
+        area: Computer Application Technology
         degree: Master
         start_date: 2014-09
         end_date: 2017-07
         highlights:
-          - "GPA: 3.7/4.0"
-
+          - 'GPA: 3.7+; published 2 IEEE conference papers: [CEC 2016](https://ieeexplore.ieee.org/document/7748321), [SMC 2015](https://ieeexplore.ieee.org/document/7379506)'
       - institution: University of International Business and Economics
-        area: Economics
+        area: Economics & Finance (Honors)
         degree: Bachelor
         start_date: 2010-09
         end_date: 2014-07
         highlights:
-          - "GPA: 3.7/4.0"
-
-    Publications:
-      - name: "[Testing an evolutionary portfolio algorithm on the CEC2016 real-parameter single objective optimization](https://ieeexplore.ieee.org/document/7748321)"
-        date: 2016-07
-        summary: 2016 IEEE Congress on Evolutionary Computation (CEC)
-
-      - name: "[Simplify the Basic Artificial Bee Colony Algorithm](https://ieeexplore.ieee.org/document/7379506)"
-        date: 2015-10
-        summary: IEEE International Conference on Systems Man and Cybernetics Conference Proceedings
-
-    Awards:
-      - name: National Scholarship
-        date: 2015-12
-        summary: Ministry of Education
-
-    Skills:
-      - label: Programming Languages
-        details: Go, JavaScript, Python, Java
-      - label: Web Development
-        details: HTTP/gRPC/Thrift, HTML/CSS/React
-      - label: Data Systems
-        details: MySQL, TiDB, Prometheus, boltdb, Redis, ElasticSearch, MongoDB, Kafka
-
-    Languages & Interests:
-      - label: Languages
-        details: Mandarin (Native), English (Conversational)
-      - label: Interests
-        details: Sports (badminton, soccer)
-
+          - 'GPA: 3.7+'
 design:
   theme: classic
   page:
     size: a4
     top_margin: 0.5in
     bottom_margin: 0.5in
-    left_margin: 0.6in
-    right_margin: 0.6in
+    left_margin: 0.55in
+    right_margin: 0.55in
     show_footer: false
     show_top_note: false
   typography:
@@ -102,7 +73,7 @@ design:
       connections: Source Sans 3
       section_titles: Source Sans 3
     font_size:
-      body: 9.5pt
+      body: 9.2pt
       name: 24pt
       headline: 11pt
       connections: 8.5pt
@@ -112,7 +83,7 @@ design:
     alignment: left
     space_below_name: 0.2cm
     space_below_headline: 0.25cm
-    space_below_connections: 0.4cm
+    space_below_connections: 0.36cm
     connections:
       phone_number_format: international
       show_icons: false
@@ -137,7 +108,7 @@ design:
   templates:
     education_entry:
       main_column: "**INSTITUTION** — DEGREE_WITH_AREA\nSUMMARY\nHIGHLIGHTS"
-      degree_column: null
+      degree_column:
 
 locale:
   language: english
