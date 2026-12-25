@@ -37,6 +37,13 @@ SOCIAL_URLS = {
 }
 
 
+PUBLIC_COMPANY_NAMES = {
+    "北京罗克维尔斯科技有限公司": "理想汽车",
+    "北京读我科技有限公司": "伴鱼",
+    "北京奇艺世纪科技有限公司": "爱奇艺",
+}
+
+
 def load_yaml(path: pathlib.Path) -> dict[str, Any]:
     yaml = YAML(typ="safe")
     return yaml.load(path.read_text(encoding="utf-8"))
@@ -132,6 +139,56 @@ def social_profile_urls(cv: dict[str, Any]) -> list[dict[str, str]]:
             }
         )
     return profiles
+
+
+def _normalize_end_date(end: Any) -> str | None:
+    if not end or str(end).strip().lower() in ("present", "至今"):
+        return None
+    return str(end).strip()
+
+
+def build_about_zh(zh_data: dict[str, Any]) -> dict[str, Any]:
+    """Build a privacy-safe Chinese career timeline projection for the main site's /about/ page."""
+    cv = zh_data["cv"]
+    sections = cv.get("sections", {})
+
+    experience = []
+    for entry in sections.get("工作经历") or []:
+        raw_company, url = extract_link(entry["company"])
+        item: dict[str, Any] = {
+            "company": PUBLIC_COMPANY_NAMES.get(raw_company, raw_company),
+            "position": str(entry["position"]).strip(),
+            "startDate": str(entry["start_date"]).strip(),
+            "endDate": _normalize_end_date(entry.get("end_date")),
+            "highlights": [str(h).strip() for h in (entry.get("highlights") or [])],
+        }
+        if url:
+            item["url"] = url
+        experience.append(item)
+
+    education = []
+    for entry in sections.get("教育背景") or []:
+        education.append(
+            {
+                "institution": strip_md(entry["institution"]),
+                "area": strip_md(entry["area"]),
+                "degree": str(entry.get("degree", "")).strip(),
+                "startDate": str(entry["start_date"]).strip(),
+                "endDate": _normalize_end_date(entry.get("end_date")),
+                "highlights": [str(h).strip() for h in (entry.get("highlights") or [])],
+            }
+        )
+
+    return {
+        "experience": experience,
+        "education": education,
+        "meta": {
+            "source": f"{BASE_URL}/about.zh.json",
+            "resumeUrl": f"{BASE_URL}/",
+            "pdfZhUrl": f"{BASE_URL}/resume.pdf",
+            "pdfEnUrl": f"{BASE_URL}/resume-en.pdf",
+        },
+    }
 
 
 def build_json_resume(en_data: dict[str, Any]) -> dict[str, Any]:
@@ -425,10 +482,15 @@ def build_site() -> None:
         website=zh_cv.get("website"),
     )
 
-    # 3. JSON Resume v1.0.0
+    # 3. JSON Resume v1.0.0 & privacy-safe Chinese /about/ projection
     json_resume = build_json_resume(en_data)
     (DIST_DIR / "resume.json").write_text(
         json.dumps(json_resume, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    about_zh = build_about_zh(zh_data)
+    (DIST_DIR / "about.zh.json").write_text(
+        json.dumps(about_zh, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -484,6 +546,7 @@ def check_site() -> None:
         "resume-en.html",
         "resume-en.md",
         "resume.json",
+        "about.zh.json",
         "llms.txt",
         "llms-full.txt",
         "sitemap.xml",
@@ -498,6 +561,19 @@ def check_site() -> None:
     for key in ("$schema", "basics", "work", "education", "skills"):
         if key not in rj:
             errors.append(f"dist/resume.json missing required key: {key}")
+
+    # Validate about.zh.json (and ensure no phone field leaks)
+    about_raw = (DIST_DIR / "about.zh.json").read_text(encoding="utf-8")
+    about = json.loads(about_raw)
+    if not isinstance(about.get("experience"), list) or not about["experience"]:
+        errors.append("dist/about.zh.json missing non-empty experience list")
+    if not isinstance(about.get("education"), list) or not about["education"]:
+        errors.append("dist/about.zh.json missing non-empty education list")
+    if '"phone"' in about_raw:
+        errors.append("dist/about.zh.json must not expose phone field")
+    zh_phone = load_yaml(ROOT / "resume.zh.yaml")["cv"].get("phone")
+    if zh_phone and re.sub(r"\D", "", str(zh_phone)) in re.sub(r"\D", "", about_raw):
+        errors.append("dist/about.zh.json leaked phone number")
 
     # Validate index.html JSON-LD
     idx = (DIST_DIR / "index.html").read_text(encoding="utf-8")

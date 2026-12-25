@@ -9,7 +9,7 @@ Built with [RenderCV](https://rendercv.com/) (v2.8, Typst-powered), managed with
 - [resume.zh.yaml](./resume.zh.yaml) — Chinese resume source → `dist/resume.pdf`, `dist/resume.html`, `dist/resume.md`
 - [resume.en.yaml](./resume.en.yaml) — English resume source → `dist/resume-en.pdf`, `dist/resume-en.html`, `dist/resume-en.md`
 - [index.html](./index.html) — Landing page template (enriched with Schema.org `ProfilePage` + `Person` JSON-LD on build)
-- [scripts/build_site.py](./scripts/build_site.py) — Auto-generates `dist/resume.json` (JSON Resume v1.0.0), `dist/llms.txt`, `dist/llms-full.txt`, `dist/sitemap.xml`, cleaned Markdown twins, and runs `--check` audits
+- [scripts/build_site.py](./scripts/build_site.py) — Auto-generates `dist/resume.json` (JSON Resume v1.0.0), `dist/about.zh.json` (privacy-safe Chinese timeline for `/about/`), `dist/llms.txt`, `dist/llms-full.txt`, `dist/sitemap.xml`, cleaned Markdown twins, and runs `--check` audits
 - [scripts/editor.py](./scripts/editor.py) — Local WYSIWYG form editor (`make edit`) with live Typst preview
 - [.github/workflows/deploy.yml](./.github/workflows/deploy.yml) — Builds, verifies, and deploys `dist/` to GitHub Pages on `ubuntu-latest`
 
